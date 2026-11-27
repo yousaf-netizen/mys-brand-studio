@@ -1,10 +1,9 @@
 export const siteConfig = {
-  name: "DesignHub",
-  tagline: "Stop opening 15 design websites. Open one.",
+  name: "MYS Gradient Studio",
+  tagline: "A fresh perspective on your brand colours.",
   description:
-    "An open-source, local-first design and brand identity toolkit. Typography, colors, icons and design tokens in one place.",
-  /** Public URL of this deployment, for canonical links, the sitemap and social previews. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://designhub.dev").replace(/\/+$/, ""),
-  github: "https://github.com/yakew7/DesignHub",
-  version: "1.2.0",
+    "Create expressive gradients, layered colour blends and visual backgrounds with MYS Gradient Studio. Explore, refine and export your next visual direction.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mysdesigns.co.uk/tools").replace(/\/+$/, ""),
+  github: "https://github.com/yousaf-netizen/mys-brand-studio",
+  version: "1.0.0",
 } as const;
