@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 const STORAGE_KEY = "mys-gradient-maker-palette-v1";
-const STARTER = "#9643FF, #450A8F, #C0A27E";
+const STARTER = "";
 
 function cleanColours(value: string) {
   return value
