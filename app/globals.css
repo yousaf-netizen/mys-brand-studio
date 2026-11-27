@@ -1,300 +1,42 @@
-@import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
 
-/*
- * DesignHub design system
- * - Dark first, editorial, minimal. No glassmorphism.
- * - 8px spacing rhythm (Tailwind's 0.25rem step, used in multiples of 2).
- * - 12px base radius.
- * - Motion: 150ms (micro) / 200ms (surface) only.
- */
-
-@theme inline {
-  /* Inter and Space Grotesk have no Devanagari, so Hindi falls through to a system Devanagari face. */
-  --font-sans:
-    var(--font-inter), "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", ui-sans-serif, system-ui, sans-serif;
-  --font-display:
-    var(--font-space-grotesk), var(--font-inter), "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI",
-    ui-sans-serif, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-subtle-foreground: var(--subtle-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-brand: var(--brand);
-  --color-brand-foreground: var(--brand-foreground);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 4px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --default-transition-duration: 150ms;
-  --default-transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
-
-  --animate-fade-in: fade-in 200ms var(--ease-out-quart);
-  --animate-rise: rise 200ms var(--ease-out-quart);
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("https://mysdesigns.co.uk/assets/fonts/clash-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
 }
-
-:root {
-  --radius: 0.75rem;
-
-  --background: oklch(0.992 0.002 286);
-  --foreground: oklch(0.18 0.006 286);
-  --surface: oklch(0.975 0.003 286);
-  --surface-raised: oklch(1 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.006 286);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.006 286);
-  --primary: oklch(0.2 0.006 286);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.955 0.004 286);
-  --secondary-foreground: oklch(0.22 0.006 286);
-  --muted: oklch(0.955 0.004 286);
-  --muted-foreground: oklch(0.47 0.012 286);
-  --subtle-foreground: oklch(0.54 0.01 286);
-  --accent: oklch(0.945 0.006 286);
-  --accent-foreground: oklch(0.2 0.006 286);
-  --brand: oklch(0.55 0.2 275);
-  --brand-foreground: oklch(0.99 0 0);
-  --success: oklch(0.52 0.14 155);
-  --warning: oklch(0.55 0.14 65);
-  --destructive: oklch(0.577 0.22 27);
-  --border: oklch(0.915 0.004 286);
-  --border-strong: oklch(0.86 0.006 286);
-  --input: oklch(0.9 0.005 286);
-  --ring: oklch(0.55 0.2 275 / 55%);
-
-  color-scheme: light;
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("https://mysdesigns.co.uk/assets/fonts/clash-500.woff2") format("woff2");
+  font-weight: 500 800;
+  font-display: swap;
 }
-
-.dark {
-  --background: oklch(0.145 0.004 286);
-  --foreground: oklch(0.965 0.002 286);
-  --surface: oklch(0.17 0.005 286);
-  --surface-raised: oklch(0.195 0.006 286);
-  --card: oklch(0.175 0.005 286);
-  --card-foreground: oklch(0.965 0.002 286);
-  --popover: oklch(0.19 0.006 286);
-  --popover-foreground: oklch(0.965 0.002 286);
-  --primary: oklch(0.965 0.002 286);
-  --primary-foreground: oklch(0.17 0.005 286);
-  --secondary: oklch(0.225 0.006 286);
-  --secondary-foreground: oklch(0.965 0.002 286);
-  --muted: oklch(0.215 0.006 286);
-  --muted-foreground: oklch(0.72 0.01 286);
-  --subtle-foreground: oklch(0.62 0.01 286);
-  --accent: oklch(0.24 0.007 286);
-  --accent-foreground: oklch(0.965 0.002 286);
-  --brand: oklch(0.68 0.17 275);
-  --brand-foreground: oklch(0.15 0.01 286);
-  --success: oklch(0.72 0.15 155);
-  --warning: oklch(0.8 0.15 75);
-  --destructive: oklch(0.68 0.19 24);
-  --border: oklch(1 0 0 / 8%);
-  --border-strong: oklch(1 0 0 / 14%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.68 0.17 275 / 60%);
-
-  color-scheme: dark;
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-  }
-
-  body {
-    @apply bg-background font-sans text-foreground;
-    font-feature-settings: "cv11", "ss01";
-  }
-
-  h1,
-  h2,
-  h3 {
-    @apply font-display tracking-tight;
-    text-wrap: balance;
-  }
-
-  ::selection {
-    background: color-mix(in oklch, var(--brand) 35%, transparent);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-}
-
-@layer components {
-  /* Transparent checkerboard used behind colors, icons and gradients. */
-  .bg-checker {
-    background-color: var(--surface);
-    background-image:
-      linear-gradient(45deg, var(--muted) 25%, transparent 25%),
-      linear-gradient(-45deg, var(--muted) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, var(--muted) 75%),
-      linear-gradient(-45deg, transparent 75%, var(--muted) 75%);
-    background-size: 16px 16px;
-    background-position:
-      0 0,
-      0 8px,
-      8px -8px,
-      -8px 0;
-  }
-}
-
-@utility scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
-}
-
-/* Letter spacing pulls Devanagari clusters apart, so Hindi keeps each font's own spacing. */
-:lang(hi) :is([class*="tracking-"], h1, h2, h3, h4) {
-  letter-spacing: normal;
-}
-
-/*
- * Forced colors (Windows high contrast). The browser swaps every color for a system color and drops box shadows,
- * so anything drawn only by a shadow ring or a background fill disappears. These rules draw the same things with
- * outlines and system colors. They sit outside the layers on purpose: they must win over the utility classes.
- */
-@media (forced-colors: active) {
-  /* Most controls draw their focus ring as a box shadow and set outline-none, so the ring is an outline here. */
-  :focus-visible:not([role="dialog"], [role="alertdialog"]) {
-    outline: 2px solid Highlight;
-    outline-offset: 2px;
-  }
-
-  /* The highlighted row of a list or menu is shown by a background, which forced colors removes. */
-  [data-highlighted] {
-    outline: 2px solid Highlight;
-    outline-offset: -2px;
-  }
-
-  /* A switch: an outlined track, filled with Highlight when on, and a thumb that stays visible on both. */
-  [data-slot="switch"] {
-    background-color: Canvas;
-    border-color: ButtonText;
-  }
-  [data-slot="switch"][data-state="checked"] {
-    background-color: Highlight;
-  }
-  [data-slot="switch-thumb"] {
-    background-color: ButtonText;
-  }
-  [data-slot="switch"][data-state="checked"] > [data-slot="switch-thumb"] {
-    background-color: HighlightText;
-  }
-
-  /* The selected tab and the selected option of a segmented control are shown by a background and a shadow. */
-  [data-slot="tabs-trigger"][data-state="active"],
-  [data-slot="toggle-group-item"][data-state="on"] {
-    background-color: Highlight;
-    color: HighlightText;
-  }
-}
-
-/*
- * More contrast (prefers-contrast: more). Hairline borders, faint switch tracks, the soft focus ring and muted text
- * become strong enough to see against the background in both themes. The normal look is untouched.
- */
-@media (prefers-contrast: more) {
-  :root {
-    --border: oklch(0.45 0.01 286);
-    --border-strong: oklch(0.35 0.01 286);
-    --input: oklch(0.45 0.01 286);
-    --ring: oklch(0.42 0.2 275);
-    --muted-foreground: oklch(0.35 0.012 286);
-    --subtle-foreground: oklch(0.4 0.01 286);
-  }
-  .dark {
-    --border: oklch(0.72 0.01 286);
-    --border-strong: oklch(0.82 0.01 286);
-    --input: oklch(0.72 0.01 286);
-    --ring: oklch(0.82 0.12 275);
-    --muted-foreground: oklch(0.86 0.01 286);
-    --subtle-foreground: oklch(0.8 0.01 286);
-  }
-
-  :focus-visible:not([role="dialog"], [role="alertdialog"]) {
-    outline: 3px solid var(--ring);
-    outline-offset: 2px;
-  }
-
-  [data-slot="switch"] {
-    border-color: var(--foreground);
-  }
-  [data-slot="switch"][data-state="unchecked"] {
-    background-color: var(--background);
-  }
-  [data-slot="switch"][data-state="unchecked"] > [data-slot="switch-thumb"] {
-    background-color: var(--foreground);
-  }
-
-  [data-slot="tabs-trigger"][data-state="active"],
-  [data-slot="toggle-group-item"][data-state="on"] {
-    background-color: var(--foreground);
-    color: var(--background);
-  }
-}
+.gm-shell{min-height:100vh;background:#fefefe;color:#1e1e1e;font-family:"Clash Grotesk",Arial,sans-serif;padding:0 5vw;max-width:1800px;margin:0 auto}
+.gm-topbar{height:78px;display:flex;align-items:center;border-bottom:1px solid #e9e7ec;gap:20px}
+.gm-brand{display:flex;align-items:center}.gm-brand img{width:124px;height:auto;max-height:32px;object-fit:contain;object-position:left center}
+.gm-top-divider{height:24px;width:1px;background:#dedbe3}.gm-product{font-size:13px;color:#625d69;font-weight:500}
+.gm-brand-link{margin-left:auto;font-size:12px;color:#625d69;text-decoration:none}.gm-brand-link span{color:#9643ff;margin-left:4px}
+.gm-intro{padding:70px 0 42px;max-width:680px}.gm-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#716b78;display:flex;align-items:center;gap:9px}.gm-eyebrow span{width:7px;height:7px;background:#9643ff;border-radius:50%}
+.gm-intro h1{font-size:clamp(44px,6vw,76px);font-weight:500;line-height:.98;letter-spacing:-.055em;margin:24px 0 18px}.gm-intro h1 em{font-style:normal;color:#9643ff}
+.gm-intro p{font-size:16px;line-height:1.65;color:#6b6670;max-width:550px;margin:0}
+.gm-workspace{display:grid;grid-template-columns:300px minmax(0,1fr);gap:52px;border-top:1px solid #e9e7ec;padding:34px 0 54px}
+.gm-controls{padding-right:32px;border-right:1px solid #e9e7ec}.gm-section-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9643ff;font-weight:600;display:flex;gap:12px;align-items:center}.gm-section-label span{color:#1e1e1e;letter-spacing:.08em}
+.gm-input-label{display:block;font-size:13px;font-weight:500;margin:26px 0 9px}
+.gm-controls textarea{width:100%;resize:vertical;border:1px solid #dcd8e2;border-radius:8px;padding:13px 14px;font:13px/1.7 ui-monospace,SFMono-Regular,monospace;color:#1e1e1e;background:#fff;outline:none;transition:border .15s}
+.gm-controls textarea:focus{border-color:#9643ff;box-shadow:0 0 0 3px #9643ff18}.gm-hint{font-size:11px;color:#89838e;margin-top:8px}
+.gm-swatches{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px;min-height:54px}.gm-swatch{width:48px;height:48px;border-radius:7px;position:relative;border:1px solid #00000012;overflow:hidden}.gm-swatch span{position:absolute;left:0;right:0;bottom:0;padding:3px 2px;background:#0008;color:#fff;font:8px ui-monospace,monospace;text-align:center}
+.gm-empty{font-size:11px;color:#99929e;align-self:center}
+.gm-control-actions{display:flex;align-items:center;gap:15px;margin-top:18px}.gm-button{border:0;border-radius:7px;padding:11px 15px;font:500 12px "Clash Grotesk",Arial,sans-serif;cursor:pointer;transition:transform .15s,opacity .15s}.gm-button:hover:not(:disabled){transform:translateY(-1px)}.gm-button:disabled{opacity:.4;cursor:not-allowed}
+.gm-button-primary{background:#9643ff;color:#fff}.gm-button-dark{background:#1e1e1e;color:#fff;width:100%;margin-top:16px;text-align:left;display:flex;gap:10px;align-items:center}
+.gm-text-button{background:none;border:0;color:#7a7480;font:12px "Clash Grotesk",Arial,sans-serif;cursor:pointer}
+.gm-saved-note{font-size:10px;color:#85808a;margin-top:16px;display:flex;align-items:center;gap:7px}.gm-save-dot{width:6px;height:6px;border-radius:50%;background:#9643ff}
+.gm-rule{height:1px;background:#e9e7ec;margin:30px 0}.gm-small-copy{font-size:12px;line-height:1.6;color:#77717d;margin:14px 0 0}
+.gm-results{min-width:0}.gm-results-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px}.gm-results-head p{font-size:12px;color:#85808a;margin:8px 0 0}.gm-count{font-size:9px;letter-spacing:.12em;color:#89838e}
+.gm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.gm-card{border:1px solid #e9e7ec;border-radius:9px;overflow:hidden;background:#fff}.gm-preview{height:180px;position:relative;transition:filter .2s}.gm-card:hover .gm-preview{filter:saturate(1.08)}.gm-preview-mark{position:absolute;left:13px;bottom:11px;font:9px ui-monospace,monospace;letter-spacing:.08em;color:#ffffffd9;text-shadow:0 1px 5px #0005}
+.gm-card-foot{padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px}.gm-card-foot strong{display:block;font-size:12px;font-weight:500}.gm-card-foot span{display:block;font-size:10px;color:#8a8490;margin-top:3px}
+.gm-card-actions{display:flex;gap:6px}.gm-card-actions button{background:#fff;border:1px solid #e4e0e8;border-radius:5px;padding:7px 8px;color:#514b57;font:10px "Clash Grotesk",Arial,sans-serif;cursor:pointer}.gm-card-actions button:hover{border-color:#9643ff;color:#7025d8}
+.gm-empty-state{min-height:380px;border:1px dashed #d9d4df;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#817b86;gap:9px}.gm-empty-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#9643ff12;color:#9643ff;font-size:21px;margin-bottom:6px}.gm-empty-state strong{font-size:17px;color:#1e1e1e;font-weight:500}.gm-empty-state span{font-size:12px}
+.gm-footer{border-top:1px solid #e9e7ec;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#8a8490;font-size:10px}.gm-footer a{color:#1e1e1e;text-decoration:none}
+@media(max-width:900px){.gm-workspace{grid-template-columns:260px minmax(0,1fr);gap:28px}.gm-controls{padding-right:22px}.gm-preview{height:145px}}
+@media(max-width:680px){.gm-shell{padding:0 20px}.gm-topbar{height:66px;gap:12px}.gm-brand img{width:105px}.gm-product{font-size:11px}.gm-brand-link{font-size:10px}.gm-intro{padding:50px 0 32px}.gm-intro p{font-size:14px}.gm-workspace{display:flex;flex-direction:column;gap:30px;padding-top:25px}.gm-controls{padding:0 0 26px;border-right:0;border-bottom:1px solid #e9e7ec}.gm-grid{gap:10px}.gm-preview{height:130px}.gm-card-foot{padding:10px;align-items:flex-start;flex-direction:column}.gm-footer{flex-wrap:wrap;padding:17px 0}.gm-results-head{align-items:flex-start;gap:12px;flex-direction:column}}
